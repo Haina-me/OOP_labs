@@ -64,7 +64,7 @@ void MainWindow::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
     painter.fillRect(rect(), Qt::white);
 
-    //вже ст. фіг.
+    //вже сторені фігури
     for (int i = 0; i < shapeCount; ++i) {
         if (pcshape[i]) {
             pcshape[i]->draw(&painter);
