@@ -21,8 +21,12 @@ public:
 };
 
 //клас лінія
-class LineShape : public Shape {
+class LineShape : virtual public Shape {
+protected:
     int x1, y1, x2, y2;
+    void setLineCoords(int a, int b, int c, int d) {
+        x1 = a; y1 = b; x2 = c; y2 = d;
+    }
 public:
     LineShape(int x1, int y1, int x2, int y2) : x1(x1), y1(y1), x2(x2), y2(y2) {}
     void draw(QPainter *painter)  {
@@ -36,13 +40,18 @@ public:
 };
 
 //клас прямокутник
-class RectShape : public Shape {
+class RectShape : virtual public Shape {
+protected:
     int cx, cy, rx, ry;
+    void setRectCoords(int a, int b, int c, int d) {
+        cx = a; cy = b; rx = c; ry = d;
+    }
+    QBrush brush = QBrush(QColor(255, 192, 203));
 public:
     RectShape(int cx, int cy, int rx, int ry) : cx(cx), cy(cy), rx(rx), ry(ry) {}
     void draw(QPainter *painter)  {
         painter->setPen(QPen(Qt::black, 2, Qt::SolidLine));
-        painter->setBrush(QBrush(QColor(255, 192, 203)));
+        painter->setBrush(brush);
         painter->drawRect(cx - rx, cy - ry, 2 * rx, 2 * ry);
     }
 
@@ -54,8 +63,12 @@ public:
 };
 
 //клас еліпс
-class EllipseShape : public Shape {
+class EllipseShape : virtual public Shape {
+protected:
     int x1, y1, x2, y2;
+    void setEllipseCoords(int a, int b, int c, int d) {
+        x1 = a; y1 = b; x2 = c; y2 = d;
+    }
 public:
     EllipseShape(int x1, int y1, int x2, int y2) : x1(x1), y1(y1), x2(x2), y2(y2) {}
     void draw(QPainter *painter)  {

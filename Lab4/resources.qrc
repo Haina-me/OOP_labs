@@ -4,5 +4,7 @@
         <file>icons/line.png</file>
         <file>icons/rect.png</file>
         <file>icons/ellipse.png</file>
+        <file>icons/lineWithRound.png</file>
+        <file>icons/cube.png</file>
     </qresource>
 </RCC>
