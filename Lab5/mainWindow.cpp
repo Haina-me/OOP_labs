@@ -3,18 +3,32 @@
 #include <QMessageBox>
 #include <QToolBar>
 #include <QActionGroup>
+#include <QFileDialog>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     resize(800, 600);
     setWindowTitle("Крапка");
 
-    editor = new MyEditor(this);
+    //лаб5---------------------------------------------------
+
+    editor = MyEditor::getInstance(this);
     setCentralWidget(editor);
     setupMenu();
+
+    tableWindow = new MyTable(this);
+
+    // Редактор-Таблиця
+    connect(editor, &MyEditor::shapeAdded, tableWindow, &MyTable::addRow);
+    connect(editor, &MyEditor::shapeRemoved, tableWindow, &MyTable::removeRowAt);
+    connect(editor, &MyEditor::shapesCleared, tableWindow, &MyTable::clearTable);
+
+    // Таблиця-Редактор
+    connect(tableWindow, &MyTable::rowSelected, editor, &MyEditor::selectShape);
+    connect(tableWindow, &MyTable::rowDeleteRequested, editor, &MyEditor::deleteShape);
 }
 
 MainWindow::~MainWindow() {
-    delete editor;
+    MyEditor::destroyInstance();
 }
 
 void MainWindow::setupMenu() {
@@ -22,6 +36,18 @@ void MainWindow::setupMenu() {
     QMenu *fileMenu = menuBar()->addMenu("Файл");
     QAction *actExit = fileMenu->addAction("Вихід");
     connect(actExit, &QAction::triggered, this, &QWidget::close);
+
+    QAction *openAction = fileMenu->addAction("Відкрити...");
+    connect(openAction, &QAction::triggered, this, [this]() {
+        QString fileName = QFileDialog::getOpenFileName(this, "Відкрити файл", "", "CSV файли (*.csv)");
+        editor->loadFromFile(fileName);
+    });
+
+    QAction *saveAction = fileMenu->addAction("Зберегти...");
+    connect(saveAction, &QAction::triggered, this, [this]() {
+        QString fileName = QFileDialog::getSaveFileName(this, "Зберегти файл", "", "CSV файли (*.csv)");
+        editor->saveToFile(fileName);
+    });
 
     //меню об'єкти
     QMenu *objMenu = menuBar()->addMenu("Об'єкти");
@@ -56,7 +82,11 @@ void MainWindow::setupMenu() {
     connect(actLineWithRound, &QAction::triggered, this, [this]() { editor->setShapeType(LineWithRoundType); setWindowTitle("Лінія+круг"); });
     connect(actCube, &QAction::triggered, this, [this]() { editor->setShapeType(CubeType); setWindowTitle("Куб"); });
 
-
+    //таблиця
+    QAction *tableAction = menuBar()->addAction("Таблиця");
+    connect(tableAction, &QAction::triggered, this, [this]() {
+        tableWindow->setVisible(!tableWindow->isVisible());
+    });
 
     //меню довідка
     QMenu *helpMenu = menuBar()->addMenu("Довідка");

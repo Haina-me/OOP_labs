@@ -10,6 +10,11 @@ class LineWithRoundShape : public LineShape, public EllipseShape {
 public:
     LineWithRoundShape(int x1, int y1, int x2, int y2) : LineShape(x1, y1, x2, y2), EllipseShape(x1, y1, x2, y2) {}
 
+    QString getName() { return "Лінія+круг"; }
+    void getCoords(int &ox1, int &oy1, int &ox2, int &oy2) {
+        LineShape::getCoords(ox1, oy1, ox2, oy2);
+    }
+
     void draw(QPainter *painter) {
         LineShape::draw(painter);
 
@@ -31,8 +36,11 @@ public:
 class CubeShape : public LineShape, public RectShape {
 
 public:
-    CubeShape(int cx, int cy, int rx, int ry) : RectShape(cx, cy, rx, ry), LineShape(cx, cy, rx, ry) {
-        brush = Qt::NoBrush;
+    CubeShape(int cx, int cy, int rx, int ry) : RectShape(cx, cy, rx, ry), LineShape(cx, cy, rx, ry) {}
+
+    QString getName() { return "Куб"; }
+    void getCoords(int &ox1, int &oy1, int &ox2, int &oy2) {
+        RectShape::getCoords(ox1, oy1, ox2, oy2);
     }
 
     void draw(QPainter *painter) {
@@ -41,17 +49,29 @@ public:
         int dx = rx / 2;
         int dy = -ry / 2;
 
-        RectShape::draw(painter);
-
-        setRectCoords(origCx + dx, origCy + dy, rx, ry);
-        RectShape::draw(painter);
-
-        setRectCoords(origCx, origCy, rx, ry);
-
         int left = origCx - rx;
         int right = origCx + rx;
         int top = origCy - ry;
         int bottom = origCy + ry;
+
+        QPolygon contour;
+        contour << QPoint(left, top)
+                << QPoint(left + dx, top + dy)
+                << QPoint(right + dx, top + dy)
+                << QPoint(right + dx, bottom + dy)
+                << QPoint(right, bottom)
+                << QPoint(left, bottom);
+
+        painter->setPen(Qt::NoPen);
+        painter->setBrush(QBrush(QColor(255, 192, 203)));
+        painter->drawPolygon(contour);
+
+        useFill = false;
+        RectShape::draw(painter);
+        setRectCoords(origCx + dx, origCy + dy, rx, ry);
+        RectShape::draw(painter);
+        setRectCoords(origCx, origCy, rx, ry);
+        useFill = true;
 
         setLineCoords(left, top, left + dx, top + dy);
         LineShape::draw(painter);

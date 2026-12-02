@@ -9,13 +9,35 @@ enum ShapeType { PointType, LineType, RectType, EllipseType, LineWithRoundType, 
 
 class MyEditor : public QWidget {
     Q_OBJECT
+    
     public:
-    MyEditor(QWidget *parent = nullptr);
+    static MyEditor* getInstance(QWidget *parent = nullptr);
+    static void destroyInstance();
+
     ~MyEditor();
 
     void setShapeType(ShapeType type);
 
+    //лаб5
+    void selectShape(int index);
+    void deleteShape(int index);
+    void clearShapes();
+    void saveToFile(QString fileName);
+    void loadFromFile(QString fileName);
+
+    signals:
+    void shapeAdded(QString name, int x1, int y1, int x2, int y2);
+    void shapeRemoved(int index);
+    void shapesCleared();
+
     private:
+    static MyEditor* instance;
+    MyEditor(QWidget *parent = nullptr);
+
+    //заборона коп
+    MyEditor(const MyEditor&) = delete;
+    MyEditor& operator=(const MyEditor&) = delete;
+
     void paintEvent(QPaintEvent *event);
     void mousePressEvent(QMouseEvent *event);
     void mouseMoveEvent(QMouseEvent *event);

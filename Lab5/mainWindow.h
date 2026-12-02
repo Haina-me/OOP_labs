@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "myEditor.h"
+#include "myTable.h"
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
@@ -13,6 +14,7 @@ public:
 
 private:
     MyEditor* editor;
+    MyTable *tableWindow;
     void setupMenu();
 
 };
