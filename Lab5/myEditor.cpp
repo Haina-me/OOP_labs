@@ -186,9 +186,8 @@ void MyEditor::loadFromFile(QString fileName) {
     clearShapes();
 
     QTextStream in(&file);
-    while (!in.atEnd() && shapeCount < maxShapes) {
+    while (!in.atEnd()) {
         QStringList parts = in.readLine().split(",");
-        if (parts.size() != 5) continue;
 
         QString name = parts[0];
         int x1 = parts[1].toInt();
@@ -198,13 +197,13 @@ void MyEditor::loadFromFile(QString fileName) {
 
         Shape *shape = nullptr;
 
-        if (name == "Точка") {
+        if (name == "Крапка") {
             shape = new PointShape(x1, y1);
         } else if (name == "Лінія") {
             shape = new LineShape(x1, y1, x2, y2);
         } else if (name == "Еліпс") {
             shape = new EllipseShape(x1, y1, x2, y2);
-        } else if (name == "Лінія з кружечками") {
+        } else if (name == "Лінія+круг") {
             shape = new LineWithRoundShape(x1, y1, x2, y2);
         } else if (name == "Прямокутник") {
             shape = new RectShape((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2);

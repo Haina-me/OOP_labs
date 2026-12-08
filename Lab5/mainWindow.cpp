@@ -17,12 +17,12 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 
     tableWindow = new MyTable(this);
 
-    // Редактор-Таблиця
+    //редактор-таблиця
     connect(editor, &MyEditor::shapeAdded, tableWindow, &MyTable::addRow);
     connect(editor, &MyEditor::shapeRemoved, tableWindow, &MyTable::removeRowAt);
     connect(editor, &MyEditor::shapesCleared, tableWindow, &MyTable::clearTable);
 
-    // Таблиця-Редактор
+    //таблиця-редактор
     connect(tableWindow, &MyTable::rowSelected, editor, &MyEditor::selectShape);
     connect(tableWindow, &MyTable::rowDeleteRequested, editor, &MyEditor::deleteShape);
 }
