@@ -53,15 +53,12 @@ void MapWidget::paintEvent(QPaintEvent* /*event*/) {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing, true);
 
-    // Фон навколо карти
     painter.fillRect(rect(), QColor(235, 238, 242));
 
     QRectF mapRect = getMapRect();
 
-    // Океан
     painter.fillRect(mapRect, QColor(196, 224, 249));
 
-    // Координатна сітка (крок 30 градусів)
     painter.setPen(QPen(QColor(165, 200, 230), 1, Qt::DotLine));
     for (int lon = -150; lon <= 150; lon += 30) {
         QPointF p1 = geoToScreen(QPointF(lon, 90), mapRect);
@@ -74,7 +71,6 @@ void MapWidget::paintEvent(QPaintEvent* /*event*/) {
         painter.drawLine(p1, p2);
     }
 
-    // Екватор і нульовий меридіан
     painter.setPen(QPen(QColor(135, 175, 210), 1, Qt::DashLine));
     painter.drawLine(geoToScreen(QPointF(-180, 0), mapRect),
                      geoToScreen(QPointF(180, 0), mapRect));
@@ -85,7 +81,6 @@ void MapWidget::paintEvent(QPaintEvent* /*event*/) {
         return;
     }
 
-    // Малювання кордонів країн
     const auto& countries = worldMap->getCountries();
     for (int i = 0; i < countries.size(); ++i) {
         bool isSelected = (i == selectedIndex);
@@ -108,7 +103,6 @@ void MapWidget::paintEvent(QPaintEvent* /*event*/) {
         }
     }
 
-    // Підпис вибраної країни
     if (const Country* selected = worldMap->getCountry(selectedIndex)) {
         if (!selected->getBorders().isEmpty()) {
             QPointF centerGeo = selected->getBorders().first().boundingRect().center();
@@ -122,7 +116,6 @@ void MapWidget::paintEvent(QPaintEvent* /*event*/) {
         }
     }
 
-    // Рамка карти
     painter.setBrush(Qt::NoBrush);
     painter.setPen(QPen(QColor(90, 110, 130), 1.5));
     painter.drawRect(mapRect);

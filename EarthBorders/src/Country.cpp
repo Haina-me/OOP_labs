@@ -19,30 +19,6 @@ void Country::setArea(double value) { area = value; }
 QString Country::getNote() const { return note; }
 void Country::setNote(const QString& value) { note = value; }
 
-QJsonObject Country::toJson() const {
-    QJsonObject obj;
-    obj["name"] = name;
-    obj["capital"] = capital;
-    obj["population"] = population;
-    obj["area"] = area;
-    obj["note"] = note;
-
-    QJsonArray bordersArray;
-    for (const QPolygonF& polygon : borders) {
-        QJsonArray polyArray;
-        for (const QPointF& pt : polygon) {
-            QJsonArray pointArray;
-            pointArray.append(pt.x());
-            pointArray.append(pt.y());
-            polyArray.append(pointArray);
-        }
-        bordersArray.append(polyArray);
-    }
-    obj["borders"] = bordersArray;
-
-    return obj;
-}
-
 Country Country::fromJson(const QJsonObject& obj) {
     QVector<QPolygonF> parsedBorders;
     QJsonArray bordersArray = obj["borders"].toArray();

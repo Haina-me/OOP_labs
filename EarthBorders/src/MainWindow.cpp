@@ -47,11 +47,9 @@ void MainWindow::setupUi() {
     editButton = new QPushButton("Редагувати атрибути", this);
     editButton->setEnabled(false);
 
-    saveButton = new QPushButton("Зберегти у файл", this);
 
     auto* buttonsLayout = new QHBoxLayout();
     buttonsLayout->addWidget(editButton);
-    buttonsLayout->addWidget(saveButton);
 
     auto* rightPanel = new QVBoxLayout();
     rightPanel->addWidget(tableWidget, 1);
@@ -72,7 +70,6 @@ void MainWindow::setupUi() {
         onEditAttributes();
     });
     connect(editButton, &QPushButton::clicked, this, &MainWindow::onEditAttributes);
-    connect(saveButton, &QPushButton::clicked, this, &MainWindow::onSaveData);
 }
 
 void MainWindow::setupMenu() {
@@ -80,7 +77,6 @@ void MainWindow::setupMenu() {
 
     QAction* saveAction = fileMenu->addAction("Зберегти");
     saveAction->setShortcut(QKeySequence::Save);
-    connect(saveAction, &QAction::triggered, this, &MainWindow::onSaveData);
 
     fileMenu->addSeparator();
 
@@ -170,11 +166,3 @@ void MainWindow::onEditAttributes() {
     }
 }
 
-void MainWindow::onSaveData() {
-    if (worldMap.saveToFile(dataFilePath)) {
-        statusBar()->showMessage("Дані збережено у " + dataFilePath, 3000);
-    } else {
-        QMessageBox::warning(this, "Помилка збереження",
-                             "Не вдалося зберегти файл:\n" + dataFilePath);
-    }
-}

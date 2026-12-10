@@ -9,7 +9,6 @@
 class WorldMap {
 public:
     bool loadFromFile(const QString& filePath);
-    bool saveToFile(const QString& filePath) const;
 
     int count() const;
     const QVector<Country>& getCountries() const;

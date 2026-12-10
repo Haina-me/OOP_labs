@@ -25,8 +25,7 @@ public:
 
     QString getNote() const;
     void setNote(const QString& value);
-
-    QJsonObject toJson() const;
+    
     static Country fromJson(const QJsonObject& obj);
 
 private:

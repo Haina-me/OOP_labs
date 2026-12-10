@@ -20,7 +20,6 @@ private slots:
     void onMapCountrySelected(int index);
     void onTableSelectionChanged();
     void onEditAttributes();
-    void onSaveData();
 
 private:
     void setupUi();
@@ -37,7 +36,6 @@ private:
     QTableWidget* tableWidget = nullptr;
     QLabel* noteLabel = nullptr;
     QPushButton* editButton = nullptr;
-    QPushButton* saveButton = nullptr;
 };
 
 #endif // MAINWINDOW_H

@@ -27,23 +27,6 @@ bool WorldMap::loadFromFile(const QString& filePath) {
     return true;
 }
 
-bool WorldMap::saveToFile(const QString& filePath) const {
-    QJsonArray array;
-    for (const Country& country : countries) {
-        array.append(country.toJson());
-    }
-
-    QJsonObject root;
-    root["countries"] = array;
-
-    QFile file(filePath);
-    if (!file.open(QIODevice::WriteOnly)) {
-        return false;
-    }
-
-    file.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
-    return true;
-}
 
 int WorldMap::count() const {
     return static_cast<int>(countries.size());
